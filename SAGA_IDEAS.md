@@ -115,3 +115,16 @@ Default branch `main` at [`683840ab893b`](https://github.com/hrabanazviking/Car_
 1. In tools/build_master_mechanic_directory.py demote_note_headings, track fenced-code state so note headings inside literal examples retain original text; verify a synthetic appendix containing a heading inside a fence and one outside.
 2. In main, emit an optional machine-readable summary with source counts and state totals for directory consumers; verify totals against the generated table on a two-state synthetic source set.
 3. In render_record, preserve distinct Markdown link targets where their visible labels normalize to the same content by keying linked detail lines on both label and destination; test two synthetic notes with equal labels and distinct references.
+
+## 2026-12-28
+
+Default branch `main` at [`9ba06b510b10`](https://github.com/hrabanazviking/Car_Repair_Hyundai_Accent_2014/tree/9ba06b510b10b61232ad0a456f628d67de358f24); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Directory-generation code: tools/build_master_mechanic_directory.py (not mechanical advice).
+
+1. In tools/build_master_mechanic_directory.py merge_entries, treat shared non-location-specific URLs as insufficient automatic identity evidence unless headings also agree; test two synthetic shops using the same corporate website but distinct locations, and two records with an identical unique location URL.
+2. In tools/build_master_mechanic_directory.py extract_grade, reject unknown suffixes and grade tokens that merely begin with a recognized grade (for example AAA) rather than assigning A; test A+, grade prose and invalid tokens.
+3. In tools/build_master_mechanic_directory.py parse_file, track fenced literal examples while identifying state/shop headings so an example heading does not split real records; test one synthetic code fence within a shop and a real adjacent shop.
+4. In tools/build_master_mechanic_directory.py merge_entries, detect when one incoming entry links multiple previously distinct records and emit a review-needed merge conflict instead of silently attaching it to only one; test two known records and a bridge record with both unique URLs.
+
+Limitations: Static source review only; no tests run or repository changes.
