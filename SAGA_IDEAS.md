@@ -128,3 +128,20 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Directory-gen
 4. In tools/build_master_mechanic_directory.py merge_entries, detect when one incoming entry links multiple previously distinct records and emit a review-needed merge conflict instead of silently attaching it to only one; test two known records and a bridge record with both unique URLs.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`cf0bd983d835`](https://github.com/hrabanazviking/Car_Repair_Hyundai_Accent_2014/tree/cf0bd983d8357372f053e59ac75d0a16e874562f); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Directory generator: tools/build_master_mechanic_directory.py.
+
+1. In tools/build_master_mechanic_directory.py parse_file, preserve state-level prefatory notes before the first shop instead of dropping lines when current_state is set and current_shop absent; fixture one state introduction and one actual shop.
+2. In render_record, preserve structural nesting of distinct bullet points instead of stripping all indentation in cleaned_detail_lines; test a synthetic nested Markdown list retaining parent-child relationships.
+3. In normalize_key, compare Unicode-normalized strings using a documented accent policy so spelling variants with accents do not accidentally become truncated keys; test accented and unaccented names with clear expected equivalence.
+4. In urls_in, apply a Markdown-aware extractor or distinguish trailing punctuation from actual URL characters; verify an inline sentence with a period and a link containing a period.
+5. In main, derive generated research-date metadata from a source manifest rather than a fixed literal date, explicitly flagging unrecorded dates for future additions; check two independently dated source fixtures.
+6. In main, introduce a dry-run summary showing records parsed, merged and discarded without overwriting the generated artifact; test a seeded output file whose hash stays unchanged.
+7. In main, use a deterministic secondary sort key for exactly tied normalized headings so equal inputs in different discovery order produce byte-identical output; check a synthetic pair of display spellings.
+8. In demote_note_headings, distinguish headings beyond the three currently demoted levels so deep nested notes stay in their appendix hierarchy; fixture headings at levels 1–6 and verify maximum-level policy.
+
+Limitations: Static source review only; no tests run or repository changes.
