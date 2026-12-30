@@ -145,3 +145,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Directory gen
 8. In demote_note_headings, distinguish headings beyond the three currently demoted levels so deep nested notes stay in their appendix hierarchy; fixture headings at levels 1–6 and verify maximum-level policy.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`096c3274b584`](https://github.com/hrabanazviking/Car_Repair_Hyundai_Accent_2014/tree/096c3274b58479f9b0542abc34a2ce97b985e838); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: tools/build_master_mechanic_directory.py; cumulative ledger; second sample: tools/build_master_mechanic_directory.py
+
+1. **tools/build_master_mechanic_directory.py source_sort_key** — Use anchored expansion-number matching and report ambiguous filename variants separately
+   - Payoff: Maintains stable source ordering when unrelated names contain Expansion_
+   - Check: Fixture unexpected suffix and ordinary expansion filenames.
+2. **tools/build_master_mechanic_directory.py merge_entries** — Deduplicate repeated input-block identity before accumulating grades and details without stripping distinct sources
+   - Payoff: Prevents repeated direct records from inflating provenance counts
+   - Check: Insert exact same source block twice alongside independent source.
+3. **tools/build_master_mechanic_directory.py render_record** — Retain any ungraded contributor as an explicit ungraded provenance item
+   - Payoff: Prevents derived strongest grade from appearing to cover every contributing record
+   - Check: Fixture one graded block and one without evidence grade.
+4. **tools/build_master_mechanic_directory.py main** — Add a generated state-count reconciliation assertion before publishing Markdown
+   - Payoff: Catches discrepancies between index counts and actual rendered records
+   - Check: Inject incorrect state index count and ensure output not published.
+5. **tools/build_master_mechanic_directory.py DIRECT_MASTER_ENTRIES** — Validate required direct-entry keys and canonical state membership before merging
+   - Payoff: Prevents typoed state from producing a silently omitted directory record
+   - Check: Fixture invalid state and missing heading.
+6. **tools/build_master_mechanic_directory.py main OUTPUT** — Publish generated output by same-directory temporary file plus atomic replacement after complete formatting
+   - Payoff: Keeps previous complete directory if generation is interrupted
+   - Check: Inject failure before replacement and verify original bytes.
+7. **tools/build_master_mechanic_directory.py parse_file** — Treat an empty shop section as a flagged incomplete record rather than silently publishing header-only entry
+   - Payoff: Improves source maintenance feedback
+   - Check: Fixture one heading-only section and normal populated record.
+8. **tools/build_master_mechanic_directory.py canonical_state** — Add table-driven casefold matching of state names and documented aliases without interpreting arbitrary headings as states
+   - Payoff: Makes capitalization variation harmless
+   - Check: Fixture district alias and ordinary unrelated heading.
+9. **tools/build_master_mechanic_directory.py extract_grade** — Collect every separately documented grade in an input block and flag conflicting grades within that same block
+   - Payoff: Avoids suppressing source-level inconsistency before later provenance merge
+   - Check: Fixture two evidence lines with conflicting grades in one block.
+10. **tools/build_master_mechanic_directory.py source_sort_key** — Expose source-order rule independently from filepath traversal in a small unit fixture covering primary and expansion directories
+   - Payoff: Protects canonical historical precedence against future path normalization
+   - Check: Permute three historical source names, including expansion 2 and 10.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
