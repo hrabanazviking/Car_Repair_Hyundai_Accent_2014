@@ -214,3 +214,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Two equally graded sources with distinct details.
 
 Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`c3f0e27736e8`](https://github.com/hrabanazviking/Car_Repair_Hyundai_Accent_2014/tree/c3f0e27736e8fb71dd7f7a65ab0dfa88c92a95a1); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **tools/build_master_mechanic_directory.py github_anchor** — Anchor contract golden set: Compare generated anchors for all state names against rendered Markdown behavior using a local golden fixture
+   - Payoff: Protects navigation from formatting changes
+   - Check: Verify names containing spaces and District of Columbia..
+2. **tools/build_master_mechanic_directory.py cleaned_detail_lines** — Punctuation-sensitive dedup: Use separate display normalization and duplicate-content equality to retain meaningful numerical punctuation
+   - Payoff: Avoids merging distinct price or grade statements
+   - Check: Fixture two lines differing by decimal punctuation..
+3. **tools/build_master_mechanic_directory.py parse_file** — Orphan state text reporting: Track state-section prose outside shop headings as separately attributed notes
+   - Payoff: Prevents useful state-level caveats disappearing in merge
+   - Check: Synthetic state intro preceding first shop..
+4. **tools/build_master_mechanic_directory.py render_record** — Missing source visibility: Distinguish record with no parsed source links from one with them in output
+   - Payoff: Makes incomplete records discoverable for research follow-up
+   - Check: Fixture source-less record and record with one source..
+5. **tools/build_master_mechanic_directory.py main** — Build manifest: Emit source content digests and generator revision in optional sidecar report
+   - Payoff: Supports reproducible master rebuild without guessing source snapshots
+   - Check: Change one fixture input and check only its digest changes..
+6. **README.md first directory link** — Clickable directory navigation: Convert master directory reference from image-only syntax to actual document link
+   - Payoff: Improves navigation if Markdown parser interprets current reference as image
+   - Check: Check link target resolves to master document in static render..
+7. **tools/build_master_mechanic_directory.py render_record** — Record provenance counts: Emit separate number of source files and unique link receipts per shop
+   - Payoff: Supports reviewers comparing evidence coverage without counting duplicate links
+   - Check: Fixture two sources referencing same link..
+8. **tools/build_master_mechanic_directory.py parse_file** — Heading location receipt: Include original line range for parsed shop blocks in generated audit data
+   - Payoff: Makes corrections traceable to source without searching full file
+   - Check: Fixture headings at known positions..
+9. **tools/build_master_mechanic_directory.py parse_file** — Unrecognized state heading diagnostics: List skipped top-level directory headings with file and line in optional report
+   - Payoff: Helps maintain the alias table without treating narrative headings as data
+   - Check: Fixture alias typo and legitimate appendix title..
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
